@@ -38,6 +38,13 @@ export default function AnimatedBackground() {
           }}
           animate={{
             y: "-20vh",
+            // gentle side-to-side drift while flying up
+            x: [
+              `${heart.left}vw`,
+              `${heart.left + 4}vw`,
+              `${heart.left - 3}vw`,
+              `${heart.left}vw`,
+            ],
             opacity: [0, 1, 1, 0],
           }}
           transition={{
@@ -45,6 +52,12 @@ export default function AnimatedBackground() {
             delay: heart.delay,
             repeat: Infinity,
             ease: "linear",
+            x: {
+              duration: heart.duration / 2,
+              delay: heart.delay,
+              repeat: Infinity,
+              ease: "easeInOut",
+            },
           }}
           style={{
             position: "fixed",
@@ -55,7 +68,12 @@ export default function AnimatedBackground() {
             zIndex: 0,
           }}
         >
-          ❤️
+          <span
+            className="butterfly"
+            style={{ animationDelay: `${heart.delay}s` }}
+          >
+            🦋
+          </span>
         </motion.div>
       ))}
     </>
