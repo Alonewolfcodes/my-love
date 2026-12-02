@@ -774,13 +774,58 @@ html {
 
 .visitCounter {
   position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 6px);
-  left: 8px;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
   z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Looks like plain faint text, but has a finger-sized tap area */
+.visitCounterNumber {
+  padding: 6px 10px 10px 8px;
+  border: 0;
+  background: transparent;
   font-size: 10px;
   line-height: 1;
   font-family: Arial, Helvetica, sans-serif;
   color: rgba(180, 205, 240, 0.22);
-  pointer-events: none;
+  cursor: default;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.visitCounterNumber:focus {
+  outline: none;
+}
+
+.visitCounterInput {
+  width: 170px;
+  padding: 3px 6px;
+  border: 1px solid rgba(180, 205, 240, 0.18);
+  border-radius: 4px;
+  background: rgba(6, 18, 43, 0.55);
+  color: rgba(200, 220, 245, 0.75);
+  font-size: 16px; /* 16px stops phones from zooming in on focus */
+  line-height: 1.2;
+  font-family: Arial, Helvetica, sans-serif;
+  outline: none;
+  transform-origin: left center;
+  scale: 0.7;
+}
+
+.visitCounterInput::placeholder {
+  color: rgba(180, 205, 240, 0.35);
+}
+
+.visitCounterInput.wrong {
+  border-color: rgba(255, 120, 130, 0.45);
+  animation: counterShake 0.35s ease-in-out;
+}
+
+@keyframes counterShake {
+  0%, 100% { translate: 0; }
+  25% { translate: -4px; }
+  75% { translate: 4px; }
 }

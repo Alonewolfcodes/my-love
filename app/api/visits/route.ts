@@ -9,32 +9,50 @@ const KEY = "my-love:visits";
 const URL_ = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
 const TOKEN = process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
 
-async function redis(command: "incr" | "get"): Promise<number | null> {
+// Secret phrase that resets the counter. It lives only on the server, so it
+// never appears in the site's code in the browser. You can override it with
+// a COUNTER_RESET_PHRASE environment variable on Vercel.
+const RESET_PHRASE = process.env.COUNTER_RESET_PHRASE ?? "reset the counter by aakash";
+
+const normalize = (s: string) => s.trim().toLowerCase().replace(/\s+/g, " ");
+
+async function redis(command: "incr" | "get" | "reset"): Promise<number | null> {
   if (!URL_ || !TOKEN) return null; // database not connected (e.g. local dev)
 
-  const res = await fetch(`${URL_}/${command}/${KEY}`, {
+  const path = command === "reset" ? `set/${KEY}/0` : `${command}/${KEY}`;
+  const res = await fetch(`${URL_}/${path}`, {
     method: "POST",
     headers: { Authorization: `Bearer ${TOKEN}` },
     cache: "no-store",
   });
   if (!res.ok) return null;
 
+  if (command === "reset") return 0;
   const { result } = (await res.json()) as { result: string | number | null };
   return result === null ? 0 : Number(result);
 }
 
-// POST { count: true }  -> adds this visit and returns the new total
-// POST { count: false } -> just returns the total
+// POST { count: true }       -> adds this visit and returns the new total
+// POST { count: false }      -> just returns the total
+// POST { reset: "<phrase>" } -> sets the total to 0 if the phrase is right
 export async function POST(request: Request) {
-  let count = false;
+  let body: { count?: unknown; reset?: unknown } = {};
   try {
-    count = Boolean((await request.json())?.count);
+    body = (await request.json()) ?? {};
   } catch {
     // no body: just read
   }
 
   try {
-    const total = await redis(count ? "incr" : "get");
+    if (typeof body.reset === "string") {
+      if (normalize(body.reset) !== normalize(RESET_PHRASE)) {
+        return Response.json({ ok: false }, { status: 403 });
+      }
+      const total = await redis("reset");
+      return Response.json({ ok: total !== null, total });
+    }
+
+    const total = await redis(body.count ? "incr" : "get");
     return Response.json({ total });
   } catch {
     return Response.json({ total: null });
