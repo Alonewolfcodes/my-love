@@ -5,16 +5,17 @@ import { motion, AnimatePresence, useInView } from "framer-motion";
 import Rose from "./Rose";
 import { SEAL_PATH } from "./shapes";
 
-// ✏️ Replace this placeholder text with the real letter.
+// ✏️ The letter text. Each paragraph fades in one after another.
 const LETTER = {
-  greeting: "To my favorite person,",
+  greeting: "To my butterfly 🦋",
   paragraphs: [
-    "This is where your letter will go. Every word here is a placeholder, waiting for the real one.",
-    "Write about the first time you met, the little things you love about her, and everything you want her to know.",
-    "Each paragraph fades in one after another, so take your time and say it all.",
+    "If I had to describe you, I would describe you through the seasons.",
+    "You look beautiful every time, yet every season remains only for a while.",
+    "You shine like summer, your hair falls like the monsoon, and your presence arrives like winter.",
+    "You are the seasons I wish to witness, time and time again.",
   ],
   closing: "Forever yours,",
-  signature: "Your Name ❤️",
+  signature: "From your cupcake 🧁",
 };
 
 // 0 = closed envelope, 1 = flap open, 2 = letter sliding out, 3 = letter unfolded

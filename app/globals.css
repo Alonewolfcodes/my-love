@@ -881,3 +881,106 @@ html {
     font-size: 20px;
   }
 }
+
+
+/* ---------- Faint background poem around the letter ---------- */
+
+.poemSide,
+.poemBelow {
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+  user-select: none;
+}
+
+.poemLine {
+  display: block;
+  font-family: var(--font-script), cursive;
+  font-size: 21px;
+  line-height: 1.55;
+  color: rgba(214, 228, 255, 0.42);
+  text-shadow: 0 0 18px rgba(120, 170, 255, 0.25);
+}
+
+.poemGap {
+  display: block;
+  height: 14px;
+}
+
+/* Wide screens: two faint columns starting right at the carousel's bottom edge */
+.poemSide {
+  position: absolute;
+  top: 100%;
+  z-index: 0;
+  padding-top: 18px;
+  width: calc((100vw - 640px) / 2 - 6vw);
+  max-width: 360px;
+}
+
+.poemLeft {
+  left: 4vw;
+  text-align: left;
+}
+
+.poemRight {
+  right: 4vw;
+  text-align: right;
+}
+
+/* Narrow screens: one faint block between the carousel section and the letter */
+.poemBelow {
+  max-width: 520px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+  text-align: center;
+}
+
+@media (min-width: 1100px) {
+  .poemBelow {
+    display: none;
+  }
+}
+
+@media (max-width: 1099px) {
+  .poemSide {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .poemLine {
+    font-size: 18px;
+  }
+
+  .poemBelow {
+    margin-top: 32px;
+  }
+}
+
+
+/* ---------- "11-11" heading, top-right ---------- */
+
+.topHeading {
+  position: absolute;
+  top: calc(env(safe-area-inset-top, 0px) + 18px);
+  right: 28px;
+  z-index: 5;
+  margin: 0;
+  font-family: var(--font-script), cursive;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 1px;
+  color: #fbcfe8;
+  text-shadow:
+    0 0 12px rgba(236, 72, 153, 0.55),
+    0 2px 20px rgba(236, 72, 153, 0.35);
+}
+
+@media (max-width: 640px) {
+  .topHeading {
+    top: calc(env(safe-area-inset-top, 0px) + 10px);
+    right: 14px;
+    font-size: 24px;
+  }
+}
