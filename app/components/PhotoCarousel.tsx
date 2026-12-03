@@ -3,20 +3,48 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 
-// ✏️ Add more photos here — just drop them in public/photos and list them.
+// ✏️ Carousel photos, in the order they hang on the line.
+// Add a photo: put it in public/carousel and add a line with its file name,
+// width and height (the photo is shown whole, never cropped).
+const W = (file: string, width: number, height: number) => ({
+  src: `/carousel/${encodeURIComponent(file)}`,
+  ratio: width / height,
+});
+
 const PHOTOS = [
-  "/photos/IMG_1.jpeg",
-  "/photos/IMG_2.jpeg",
-  "/photos/IMG_3.jpeg",
-  "/photos/IMG_4.jpeg",
-  "/photos/IMG_5.jpeg",
-  "/photos/pic1.jpeg",
+  W("WhatsApp Image 2026-12-03 at 12.22.06 AM.jpeg", 590, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (1).jpeg", 590, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (2).jpeg", 590, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (3).jpeg", 590, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (4).jpeg", 590, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (5).jpeg", 590, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.24.07 AM.jpeg", 590, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.24.53 AM.jpeg", 720, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.26.37 AM.jpeg", 720, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.27.06 AM.jpeg", 590, 1280),
+  // Collage of the 3 photos in public/carousel/make2
+  W("collage-make2.jpg", 1802, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.41.48 AM.jpeg", 720, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.45.28 AM.jpeg", 720, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.46.00 AM.jpeg", 720, 1280),
+  W("WhatsApp Image 2026-12-03 at 11.40.14 AM.jpeg", 590, 1280),
+  W("WhatsApp Image 2026-12-03 at 11.40.46 AM.jpeg", 960, 1280),
+  W("WhatsApp Image 2026-12-03 at 11.41.09 AM.jpeg", 590, 1280),
+  // Collage of the 3 photos in public/carousel/make1
+  W("collage-make1.jpg", 2192, 1280),
+  W("WhatsApp Image 2026-12-03 at 11.45.11 AM.jpeg", 720, 1280),
+  W("WhatsApp Image 2026-12-03 at 11.47.41 AM.jpeg", 960, 1280),
+  W("WhatsApp Image 2026-12-03 at 11.47.57 AM.jpeg", 720, 1280),
+  W("WhatsApp Image 2026-12-03 at 11.49.04 AM.jpeg", 590, 1280),
 ];
 
 const TITLE = "Our moments ❤️";
 
-// Seconds for one full loop through all photos (bigger = slower)
-const LOOP_SECONDS = PHOTOS.length * 5;
+// Seconds for one full loop through all photos (bigger = slower).
+// Wider photos count for more, so the speed stays even.
+const LOOP_SECONDS = Math.round(
+  PHOTOS.reduce((sum, p) => sum + p.ratio, 0) * 9
+);
 
 // Small tilt for each photo so they don't hang perfectly straight
 const TILTS = [-3, 2, -1.5, 3, -2.5, 1.5];
@@ -44,57 +72,68 @@ export default function PhotoCarousel() {
             className="carouselTrack"
             style={{ animationDuration: `${LOOP_SECONDS}s` }}
           >
-            {strip.map((src, i) => (
-              <div
-                key={i}
-                className="carouselItem"
-                aria-hidden={i >= PHOTOS.length}
-              >
-                {/* Piece of the clothesline, sagging a little between photos */}
-                <svg
-                  className="clothesline"
-                  viewBox="0 0 100 30"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M0 10 Q50 22 100 10"
-                    fill="none"
-                    stroke="rgba(245, 230, 210, 0.85)"
-                    strokeWidth="1.4"
-                    vectorEffect="non-scaling-stroke"
-                  />
-                </svg>
-
-                {/* Fairy-light bulb where two pieces of line meet */}
-                <span
-                  className="fairyBulb"
-                  style={{ animationDelay: `${(i % 4) * 0.7}s` }}
-                />
-
-                {/* The hanging photo */}
+            {strip.map((photo, i) => {
+              const wide = photo.ratio > 1;
+              return (
                 <div
-                  className="carouselCard"
-                  style={
-                    {
-                      "--tilt": `${TILTS[i % TILTS.length]}deg`,
-                      animationDelay: `${(i % 5) * -0.9}s`,
-                    } as React.CSSProperties
-                  }
+                  key={i}
+                  className="carouselItem"
+                  aria-hidden={i >= PHOTOS.length}
                 >
-                  <Clothespin />
-                  <div className="carouselImage">
-                    <Image
-                      src={src}
-                      alt=""
-                      fill
-                      sizes="(max-width: 640px) 60vw, 260px"
-                      className="object-cover"
-                      priority={i < 3}
+                  {/* Piece of the clothesline, sagging a little between photos */}
+                  <svg
+                    className="clothesline"
+                    viewBox="0 0 100 30"
+                    preserveAspectRatio="none"
+                  >
+                    <path
+                      d="M0 10 Q50 22 100 10"
+                      fill="none"
+                      stroke="rgba(245, 230, 210, 0.85)"
+                      strokeWidth="1.4"
+                      vectorEffect="non-scaling-stroke"
                     />
+                  </svg>
+
+                  {/* Fairy-light bulb where two pieces of line meet */}
+                  <span
+                    className="fairyBulb"
+                    style={{ animationDelay: `${(i % 4) * 0.7}s` }}
+                  />
+
+                  {/* The hanging photo (wide ones use two clothespins) */}
+                  <div
+                    className={wide ? "carouselCard wide" : "carouselCard"}
+                    style={
+                      {
+                        "--tilt": `${wide ? TILTS[i % TILTS.length] / 3 : TILTS[i % TILTS.length]}deg`,
+                        "--ratio": photo.ratio,
+                        animationDelay: `${(i % 5) * -0.9}s`,
+                      } as React.CSSProperties
+                    }
+                  >
+                    {wide ? (
+                      <>
+                        <Clothespin className="clothespin pinLeft" />
+                        <Clothespin className="clothespin pinRight" />
+                      </>
+                    ) : (
+                      <Clothespin className="clothespin" />
+                    )}
+                    <div className="carouselImage">
+                      <Image
+                        src={photo.src}
+                        alt=""
+                        fill
+                        sizes={wide ? "(max-width: 640px) 90vw, 720px" : "(max-width: 640px) 50vw, 320px"}
+                        className="object-cover"
+                        priority={i < 3}
+                      />
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
@@ -103,9 +142,9 @@ export default function PhotoCarousel() {
 }
 
 // Small wooden clothespin with a metal spring
-function Clothespin() {
+function Clothespin({ className }: { className: string }) {
   return (
-    <svg className="clothespin" viewBox="0 0 18 48">
+    <svg className={className} viewBox="0 0 18 48">
       <defs>
         <linearGradient id="pinWood" x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="#a8703a" />

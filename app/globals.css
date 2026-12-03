@@ -136,8 +136,12 @@ body::before {
 
 .carouselCard {
   --tilt: 0deg;
+  --sway: 1.6deg;
+  --ratio: 0.5625;
+  /* Every photo is the same height; its width follows its own shape */
+  --photo-h: min(92vw, 420px);
   position: relative;
-  width: min(60vw, 260px);
+  width: min(calc(var(--photo-h) * var(--ratio) + 20px), 88vw);
   padding: 10px 10px 34px;
   background: #fffaf3;
   border-radius: 3px;
@@ -146,10 +150,15 @@ body::before {
   animation: hangSway 4.5s ease-in-out infinite;
 }
 
+/* Wide photos hang from two pins, so they barely swing */
+.carouselCard.wide {
+  --sway: 0.5deg;
+}
+
 /* Photo swings gently from its clothespin */
 @keyframes hangSway {
-  0%, 100% { transform: rotate(calc(var(--tilt) - 1.6deg)); }
-  50% { transform: rotate(calc(var(--tilt) + 1.6deg)); }
+  0%, 100% { transform: rotate(calc(var(--tilt) - var(--sway))); }
+  50% { transform: rotate(calc(var(--tilt) + var(--sway))); }
 }
 
 .clothespin {
@@ -163,10 +172,18 @@ body::before {
   filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, 0.45));
 }
 
+.clothespin.pinLeft {
+  left: 22%;
+}
+
+.clothespin.pinRight {
+  left: 78%;
+}
+
 .carouselImage {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: var(--ratio);
   overflow: hidden;
   border-radius: 2px;
 }
