@@ -10,7 +10,7 @@ export default function Home() {
       <AnimatedBackground />
       <VisitCounter />
 
-      <section className="relative min-h-screen flex flex-col justify-center items-center gap-10 pt-16">
+      <section className="relative min-h-[100svh] flex flex-col justify-start sm:justify-center items-center gap-3 sm:gap-10 pt-5 sm:pt-16 pb-3">
         <PhotoCarousel />
 
         <a href="#letter" className="scrollHint" aria-label="Scroll down">

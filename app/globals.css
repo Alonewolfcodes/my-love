@@ -139,7 +139,7 @@ body::before {
   --sway: 1.6deg;
   --ratio: 0.5625;
   /* Every photo is the same height; its width follows its own shape */
-  --photo-h: min(92vw, 420px);
+  --photo-h: min(92vw, 420px, 52svh);
   position: relative;
   width: min(calc(var(--photo-h) * var(--ratio) + 20px), 88vw);
   padding: 10px 10px 34px;
@@ -680,11 +680,12 @@ html {
 
 .perchedButterfly {
   position: absolute;
-  top: -24px;
-  right: -30px;
+  top: -32px;
+  right: -42px;
   z-index: 5;
-  width: 64px;
-  height: 40px;
+  /* Real butterfly proportions: about 1.4 wide to 1 tall */
+  width: 88px;
+  height: 62px;
   filter: drop-shadow(2px 5px 3px rgba(0, 0, 0, 0.35));
   pointer-events: none;
 }
@@ -725,9 +726,9 @@ html {
 .bfBody {
   position: absolute;
   left: 50%;
-  top: -6%;
-  width: 9px;
-  height: 108%;
+  top: -4%;
+  width: 13px;
+  height: 104%;
   transform: translateX(-50%);
 }
 
@@ -779,10 +780,14 @@ html {
 
 @media (max-width: 640px) {
   .perchedButterfly {
-    width: 48px;
-    height: 30px;
-    top: -18px;
-    right: -22px;
+    width: 66px;
+    height: 46px;
+    top: -24px;
+    right: -32px;
+  }
+
+  .bfBody {
+    width: 9.6px;
   }
 }
 
@@ -845,4 +850,34 @@ html {
   0%, 100% { translate: 0; }
   25% { translate: -4px; }
   75% { translate: 4px; }
+}
+
+
+/* ---------- Phones: fit the carousel AND the scroll hint on the first screen ---------- */
+
+@media (max-width: 640px) {
+  .carouselWall {
+    margin-top: 14px;
+    padding: 10px 0 18px;
+  }
+
+  .carouselCard {
+    /* Shorter photos so there is room below for the scroll hint */
+    --photo-h: min(80vw, 44svh);
+    padding: 8px 8px 26px;
+  }
+
+  .scrollHint {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .scrollCapsule {
+    width: 26px;
+    height: 42px;
+  }
+
+  .scrollText {
+    font-size: 20px;
+  }
 }
