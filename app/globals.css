@@ -435,7 +435,7 @@ html {
   position: relative;
   z-index: 0;
   width: min(92vw, 540px);
-  padding: 56px 38px 64px;
+  padding: 56px 38px 128px;
   text-align: center;
   color: #8b1a1a;
   filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.5));
@@ -533,7 +533,7 @@ html {
   }
 
   .letterPaper {
-    padding: 48px 24px 60px;
+    padding: 40px 20px 104px;
   }
 
   .letterParagraph {
@@ -885,8 +885,7 @@ html {
 
 /* ---------- Faint background poem around the letter ---------- */
 
-.poemSide,
-.poemBelow {
+.poemSide {
   display: flex;
   flex-direction: column;
   pointer-events: none;
@@ -927,36 +926,53 @@ html {
   text-align: right;
 }
 
-/* Narrow screens: one faint block between the carousel section and the letter */
-.poemBelow {
-  max-width: 520px;
-  margin: 40px auto 0;
-  padding: 0 20px;
-  text-align: center;
-}
-
-@media (min-width: 1100px) {
-  .poemBelow {
-    display: none;
-  }
-}
-
+/* Narrow screens: same spot (from the carousel's end, left side), but very
+   faint background text that the letter sits on top of */
 @media (max-width: 1099px) {
   .poemSide {
-    display: none;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-width: none;
+    text-align: left;
   }
-}
 
-@media (max-width: 640px) {
   .poemLine {
-    font-size: 18px;
-  }
-
-  .poemBelow {
-    margin-top: 32px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: rgba(214, 228, 255, 0.26);
+    text-shadow: none;
   }
 }
 
+/* Phones: smaller (but readable) letter so it fits as the 2nd thing on screen */
+@media (max-width: 640px) {
+  .letterGreeting {
+    font-size: 24px;
+    margin-bottom: 14px;
+  }
+
+  .letterParagraph {
+    font-size: 16.5px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .letterClosing {
+    font-size: 20px;
+    margin-top: 18px;
+  }
+
+  .letterSignature {
+    font-size: 24px;
+  }
+
+  .letterRose {
+    width: 100px;
+    top: -52px;
+    left: -16px;
+  }
+}
 
 /* ---------- "11-11" heading, top-right ---------- */
 

@@ -1,8 +1,8 @@
 // Faint, static background poem.
 // Wide screens: starts exactly where the carousel ends and runs down the
 //   left side, start to finish, as one column.
-// Phones / narrow screens: the whole poem sits between the carousel
-//   section and the letter.
+// Phones / narrow screens: same place (from the carousel's end, left side),
+//   but very faint, as background text behind the letter.
 // ✏️ Edit the lines here. An empty "" adds a small pause between verses.
 
 const LEFT = [
@@ -57,14 +57,6 @@ export function PoemSides() {
       className={`poemSide ${SIDE === "left" ? "poemLeft" : "poemRight"}`}
       aria-hidden="true"
     >
-      <Lines lines={[...LEFT, "", ...RIGHT]} />
-    </div>
-  );
-}
-
-export function PoemBelow() {
-  return (
-    <div className="poemBelow">
       <Lines lines={[...LEFT, "", ...RIGHT]} />
     </div>
   );

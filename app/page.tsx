@@ -3,7 +3,7 @@ import PhotoCarousel from "./components/PhotoCarousel";
 import LoveLetter from "./components/LoveLetter";
 import ButterflyDelivery from "./components/ButterflyDelivery";
 import VisitCounter from "./components/VisitCounter";
-import { PoemSides, PoemBelow } from "./components/PoemWhisper";
+import { PoemSides } from "./components/PoemWhisper";
 
 export default function Home() {
   return (
@@ -28,9 +28,6 @@ export default function Home() {
           <span className="scrollText">there&apos;s more for you…</span>
         </a>
       </section>
-
-      {/* Phones / narrow screens: the poem sits between carousel and letter */}
-      <PoemBelow />
 
       <LoveLetter />
 
