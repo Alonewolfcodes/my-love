@@ -42,7 +42,7 @@ export default function LoveLetter() {
     <section
       ref={sectionRef}
       id="letter"
-      className="relative z-[1] min-h-screen flex flex-col items-center justify-start sm:justify-center px-4 pt-8 pb-28 sm:py-24"
+      className="letterSection relative z-[1] min-h-screen flex flex-col items-center justify-start sm:justify-center px-4 pt-8 pb-28 sm:py-24"
     >
       <motion.h2
         className="sectionTitle"

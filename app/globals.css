@@ -1000,3 +1000,94 @@ html {
     font-size: 24px;
   }
 }
+
+
+/* ---------- Phones: poem on the left, letter on the right ---------- */
+
+@media (max-width: 640px) {
+  /* Left column: narrow, so each line wraps to 1-3 words */
+  .poemSide {
+    left: 14px;
+    right: auto;
+    width: 30vw;
+  }
+
+  .poemLine {
+    color: rgba(214, 228, 255, 0.32);
+  }
+
+  .poemGap {
+    height: 10px;
+  }
+
+  /* Scroll hint moves to the right column, clear of the poem */
+  .scrollHint {
+    align-self: flex-end;
+    width: 62vw;
+    margin-right: 10px;
+  }
+
+  /* Right column: the whole letter section */
+  .letterSection {
+    align-items: flex-end;
+    padding-left: 0;
+    padding-right: 10px;
+  }
+
+  .letterSection .sectionTitle {
+    width: 62vw;
+    font-size: 25px;
+    line-height: 1.25;
+  }
+
+  .letterScene {
+    width: 62vw;
+  }
+
+  .envelope {
+    width: 60vw;
+  }
+
+  .letterPaper {
+    width: 100%;
+    padding: 34px 14px 92px;
+  }
+
+  .letterGreeting {
+    font-size: 21px;
+    margin-bottom: 12px;
+  }
+
+  .letterParagraph {
+    font-size: 15px;
+    line-height: 1.45;
+    margin-bottom: 9px;
+  }
+
+  .letterClosing {
+    font-size: 17px;
+    margin-top: 14px;
+  }
+
+  .letterSignature {
+    font-size: 20px;
+  }
+
+  .letterRose {
+    width: 78px;
+    top: -40px;
+    left: -18px;
+  }
+
+  .envelope.envelopeParked {
+    width: 34vw;
+    right: -8px;
+    bottom: -40px;
+  }
+
+  .envelopeParked .waxSeal {
+    width: 30px;
+    height: 30px;
+    margin: -15px 0 0 -15px;
+  }
+}
