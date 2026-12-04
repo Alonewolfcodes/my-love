@@ -5,13 +5,17 @@ import Image from "next/image";
 import { motion, useAnimate, useInView } from "framer-motion";
 import Butterfly from "./Butterfly";
 
-// ✏️ Replace this placeholder text with the real content.
+// ✏️ The text shown beside the photo once the butterfly lets go.
 const NOTE = {
-  title: "Special delivery 🦋",
+  title: "I love you ❤️",
+  hindi: [
+    "तेरी आँखों के सामने ये शहर कौन देखेगा?",
+    "तू दरिया सी है, ये लहरें कौन देखेगा?",
+    "तू ख़ूबसूरत से भी ज़्यादा ख़ूबसूरत है,",
+    "तुझे देखने के बाद ताजमहल कौन देखेगा?",
+  ],
   lines: [
-    "This little one brought you a memory.",
-    "Placeholder line two — write something sweet here.",
-    "Placeholder line three — one more line from the heart.",
+    "I love you in a way that would worry a therapist and thrill a poet.",
   ],
 };
 
@@ -21,12 +25,19 @@ const PHOTO = "/photos/pic1.jpeg";
 const THREAD_TAUT = "M0 4 Q40 -6 84 -46";
 const THREAD_DROPPED = "M0 4 Q4 30 2 64";
 
-// Butterfly position relative to its resting spot on the corner
-const CARRY = { x: 90, y: -50 };
-const FLIGHT_UP_AND_LAND = {
-  x: [90, 130, 150, 110, 40, 10, 0],
-  y: [-50, -100, -170, -200, -130, -40, 0],
-  rotate: [-10, 15, -5, -20, 10, 4, 0],
+// The butterfly rests on the photo's top-LEFT corner. While carrying, it
+// flies ahead of the photo's right edge, so its offset depends on the
+// photo's width (measured when the animation starts).
+const CARRY_AHEAD = 86; // px past the photo's right edge
+const CARRY_Y = -50;
+const carryX = (photoW: number) => photoW + CARRY_AHEAD;
+const flightUpAndLand = (photoW: number) => {
+  const cx = carryX(photoW);
+  return {
+    x: [cx, cx + 40, cx * 0.75, cx * 0.45, cx * 0.15, -12, 0],
+    y: [CARRY_Y, -110, -190, -220, -150, -50, 0],
+    rotate: [-10, 15, -5, -20, 10, 4, 0],
+  };
 };
 
 type Phase = "idle" | "carry" | "fly" | "rest";
@@ -42,6 +53,7 @@ export default function ButterflyDelivery() {
   const photoRef = useRef<HTMLDivElement>(null);
 
   const [phase, setPhase] = useState<Phase>("idle");
+  const [photoW, setPhotoW] = useState(0);
 
   useEffect(() => {
     if (!inView) return;
@@ -53,9 +65,10 @@ export default function ButterflyDelivery() {
 
       // Start just past the left edge (with room for the butterfly ahead of the photo)
       const train = trainRef.current!;
-      const startX = -(train.offsetLeft + train.offsetWidth + CARRY.x + 80);
+      const startX = -(train.offsetLeft + train.offsetWidth + CARRY_AHEAD + 90);
 
       // 1. Butterfly flies in from the left, pulling the photo by a thread
+      setPhotoW(photoRef.current!.offsetWidth);
       setPhase("carry");
       animate(
         photoRef.current!,
@@ -117,16 +130,16 @@ export default function ButterflyDelivery() {
               </svg>
             )}
 
-            {/* The butterfly: carries the photo, then flies up and lands here */}
+            {/* The butterfly: carries the photo, then flies up and lands on the top-left corner */}
             {phase !== "idle" && (
               <motion.div
                 className="perchedButterfly"
-                initial={{ x: CARRY.x, y: CARRY.y, rotate: -10 }}
+                initial={{ x: carryX(photoW), y: CARRY_Y, rotate: -10 }}
                 animate={
                   phase === "carry"
-                    ? { x: CARRY.x, y: [CARRY.y, CARRY.y - 4, CARRY.y], rotate: [-10, -4, -10] }
+                    ? { x: carryX(photoW), y: [CARRY_Y, CARRY_Y - 4, CARRY_Y], rotate: [-10, -4, -10] }
                     : phase === "fly"
-                      ? FLIGHT_UP_AND_LAND
+                      ? flightUpAndLand(photoW)
                       : { x: 0, y: 0, rotate: 0 }
                 }
                 transition={
@@ -146,17 +159,22 @@ export default function ButterflyDelivery() {
 
         {/* Text that appears once the butterfly lets go */}
         <div className="deliveryText">
-          {[NOTE.title, ...NOTE.lines].map((line, i) => (
+          {[
+            { text: NOTE.title, className: "deliveryTextTitle" },
+            ...NOTE.hindi.map((t) => ({ text: t, className: "deliveryTextHindi" })),
+            ...NOTE.lines.map((t) => ({ text: t, className: "deliveryTextLine" })),
+          ].map(({ text, className }, i) => (
             <motion.p
               key={i}
-              className={i === 0 ? "deliveryTextTitle" : "deliveryTextLine"}
+              className={className}
+              lang={className === "deliveryTextHindi" ? "hi" : undefined}
               initial={{ opacity: 0, clipPath: "inset(0 100% 0 0)" }}
               animate={
                 released ? { opacity: 1, clipPath: "inset(0 0% 0 0)" } : {}
               }
               transition={{ delay: 0.6 + i * 0.5, duration: 1, ease: "easeOut" }}
             >
-              {line}
+              {text}
             </motion.p>
           ))}
         </div>

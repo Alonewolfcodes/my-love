@@ -10,14 +10,20 @@ import { AnimatePresence, motion, useInView } from "framer-motion";
 // Computers: boxes side by side, joined by a straight tube.
 // Phones:    boxes stacked, joined by a bracket-shaped tube on the right.
 
-// ✏️ Replace these with your text.
+// ✏️ TEXT_1 shows in the right/bottom box while the first reel (demon) plays.
+//    TEXT_2 shows in the left/top box while the second reel (friends) plays.
 const TEXT_1 = {
-  title: "Text one",
-  lines: ["Shown in the right box", "while the first reel plays."],
+  title: "Your demon Salvatore… man, oof.",
+  lines: [
+    "But I've started having a crush on Elena too.",
+    "I really want to watch this series,",
+    "but like I told you —",
+    "either I watch it with you, or I don't watch it at all.",
+  ],
 };
 const TEXT_2 = {
-  title: "Text two",
-  lines: ["Shown in the left box", "while the second reel plays."],
+  title: "This was the scene",
+  lines: ["I was telling you to watch."],
 };
 
 const VIDEO_A = "/videos/demon.mp4"; // tall reel  (9:16) — left / top box

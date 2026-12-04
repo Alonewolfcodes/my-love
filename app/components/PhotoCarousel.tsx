@@ -5,37 +5,40 @@ import { motion } from "framer-motion";
 
 // ✏️ Carousel photos, in the order they hang on the line.
 // Add a photo: put it in public/carousel and add a line with its file name,
-// width and height (the photo is shown whole, never cropped).
-const W = (file: string, width: number, height: number) => ({
+// width, height (the photo is shown whole, never cropped) and the caption
+// written on the white strip under it.
+const W = (file: string, width: number, height: number, caption = "") => ({
   src: `/carousel/${encodeURIComponent(file)}`,
   ratio: width / height,
+  caption,
 });
 
 const PHOTOS = [
-  W("WhatsApp Image 2026-12-03 at 12.22.06 AM.jpeg", 590, 1280),
-  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (1).jpeg", 590, 1280),
-  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (2).jpeg", 590, 1280),
-  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (3).jpeg", 590, 1280),
-  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (4).jpeg", 590, 1280),
-  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (5).jpeg", 590, 1280),
-  W("WhatsApp Image 2026-12-03 at 12.24.07 AM.jpeg", 590, 1280),
-  W("WhatsApp Image 2026-12-03 at 12.24.53 AM.jpeg", 720, 1280),
-  W("WhatsApp Image 2026-12-03 at 12.26.37 AM.jpeg", 720, 1280),
-  W("WhatsApp Image 2026-12-03 at 12.27.06 AM.jpeg", 590, 1280),
+  W("WhatsApp Image 2026-12-03 at 12.22.06 AM.jpeg", 590, 1280, "our insta talks"),
+  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (1).jpeg", 590, 1280, "my anger"),
+  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (2).jpeg", 590, 1280, "you used to send reels"),
+  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (3).jpeg", 590, 1280, "I am your September"),
+  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (4).jpeg", 590, 1280, "you loved everything I do"),
+  W("WhatsApp Image 2026-12-03 at 12.22.06 AM (5).jpeg", 590, 1280, "too good our chats"),
+  W("WhatsApp Image 2026-12-03 at 12.24.07 AM.jpeg", 590, 1280, "love, and you look the same as your bitmoji"),
+  W("WhatsApp Image 2026-12-03 at 12.24.53 AM.jpeg", 720, 1280, "your clicked pic"),
+  W("WhatsApp Image 2026-12-03 at 12.26.37 AM.jpeg", 720, 1280, "my hand with your name"),
+  W("WhatsApp Image 2026-12-03 at 12.27.06 AM.jpeg", 590, 1280, "beautiful snapchats"),
   // Collage of the 3 photos in public/carousel/make2
-  W("collage-make2.jpg", 1802, 1280),
-  W("WhatsApp Image 2026-12-03 at 12.41.48 AM.jpeg", 720, 1280),
-  W("WhatsApp Image 2026-12-03 at 12.45.28 AM.jpeg", 720, 1280),
-  W("WhatsApp Image 2026-12-03 at 12.46.00 AM.jpeg", 720, 1280),
-  W("WhatsApp Image 2026-12-03 at 11.40.14 AM.jpeg", 590, 1280),
-  W("WhatsApp Image 2026-12-03 at 11.40.46 AM.jpeg", 960, 1280),
-  W("WhatsApp Image 2026-12-03 at 11.41.09 AM.jpeg", 590, 1280),
+  W("collage-make2.jpg", 1802, 1280, "when you can't wait and calling"),
+  W("WhatsApp Image 2026-12-03 at 12.41.48 AM.jpeg", 720, 1280, "that cafe and that sake"),
+  W("WhatsApp Image 2026-12-03 at 12.45.28 AM.jpeg", 720, 1280, "that rose"),
+  W("WhatsApp Image 2026-12-03 at 12.46.00 AM.jpeg", 720, 1280, "that rose story you used to send me"),
+  W("WhatsApp Image 2026-12-03 at 11.40.14 AM.jpeg", 590, 1280, "the butter malai maska bun"),
+  W("WhatsApp Image 2026-12-03 at 11.40.46 AM.jpeg", 960, 1280, "the rose from my terrace"),
+  W("WhatsApp Image 2026-12-03 at 11.41.09 AM.jpeg", 590, 1280, "used to wait until you come & co2"),
   // Collage of the 3 photos in public/carousel/make1
-  W("collage-make1.jpg", 2192, 1280),
-  W("WhatsApp Image 2026-12-03 at 11.45.11 AM.jpeg", 720, 1280),
-  W("WhatsApp Image 2026-12-03 at 11.47.41 AM.jpeg", 960, 1280),
-  W("WhatsApp Image 2026-12-03 at 11.47.57 AM.jpeg", 720, 1280),
-  W("WhatsApp Image 2026-12-03 at 11.49.04 AM.jpeg", 590, 1280),
+  W("collage-make1.jpg", 2192, 1280, "when my every vein is saying I love you Vidhi"),
+  W("WhatsApp Image 2026-12-03 at 11.45.11 AM.jpeg", 720, 1280, "that butterfly book for you"),
+  W("WhatsApp Image 2026-12-03 at 11.47.41 AM.jpeg", 960, 1280, "that suryashree testing"),
+  W("WhatsApp Image 2026-12-03 at 11.47.57 AM.jpeg", 720, 1280, "that red t-shirt"),
+  W("WhatsApp Image 2026-12-03 at 11.49.04 AM.jpeg", 590, 1280, "when we met for the first time and you reminded me of my bike number plate"),
+  W("vday.jpeg", 736, 1600, "14-2-26 pics clicked by my love"),
 ];
 
 const TITLE = "Our moments ❤️";
@@ -130,6 +133,12 @@ export default function PhotoCarousel() {
                         priority={i < 3}
                       />
                     </div>
+                    <p
+                      className="carouselCaption"
+                      style={{ "--chars": Math.max(photo.caption.length, 12) } as React.CSSProperties}
+                    >
+                      {photo.caption}
+                    </p>
                   </div>
                 </div>
               );
