@@ -1091,3 +1091,260 @@ html {
     margin: -15px 0 0 -15px;
   }
 }
+
+
+/* ---------- Two connected reel boxes ---------- */
+
+.duoSection {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 80px 16px;
+}
+
+.duo {
+  /* Box A is 0.5625 × height wide, box B 1 × height, plus the tube:
+     never let the pair get wider than the screen */
+  --box-h: min(70vh, 600px, calc((100vw - 32px - clamp(60px, 9vw, 160px)) / 1.5625));
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.duoBox {
+  position: relative;
+  flex-shrink: 0;
+  height: var(--box-h);
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 196, 120, 0.08), transparent 60%),
+    rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(251, 207, 232, 0.45);
+  box-shadow:
+    0 0 28px rgba(236, 72, 153, 0.22),
+    0 22px 50px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Each box is shaped like the reel it holds, so nothing is cropped */
+.duoBoxA {
+  aspect-ratio: 9 / 16;
+}
+
+.duoBoxB {
+  aspect-ratio: 1 / 1;
+}
+
+.duoVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.8s ease;
+}
+
+.duoText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.duoTextTitle {
+  font-family: var(--font-script), cursive;
+  font-size: 34px;
+  font-weight: 700;
+  color: #fbcfe8;
+  text-shadow: 0 2px 18px rgba(236, 72, 153, 0.45);
+  margin-bottom: 12px;
+}
+
+.duoTextLine {
+  font-family: var(--font-script), cursive;
+  font-size: 22px;
+  line-height: 1.5;
+  color: rgba(245, 233, 255, 0.92);
+}
+
+/* Computers: straight tube between the boxes */
+.duoLink {
+  position: relative;
+  flex-shrink: 0;
+  width: clamp(60px, 9vw, 160px);
+  height: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+  border-top: 1.5px solid rgba(251, 207, 232, 0.5);
+  border-bottom: 1.5px solid rgba(251, 207, 232, 0.5);
+  box-shadow: 0 0 14px rgba(236, 72, 153, 0.2);
+}
+
+.duoSpark {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 36px;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at center, #fff4fb, #f472b6 55%, transparent 75%);
+  filter: drop-shadow(0 0 6px rgba(244, 114, 182, 0.9));
+  opacity: 0;
+}
+
+.duoSpark.toB {
+  animation: sparkToB 1.2s ease-in-out forwards;
+}
+
+.duoSpark.toA {
+  animation: sparkToA 1.2s ease-in-out forwards;
+}
+
+@keyframes sparkToB {
+  0% { left: -40px; opacity: 1; }
+  100% { left: 100%; opacity: 1; }
+}
+
+@keyframes sparkToA {
+  0% { left: 100%; opacity: 1; }
+  100% { left: -40px; opacity: 1; }
+}
+
+.duoBracket {
+  display: none;
+}
+
+.duoSound {
+  padding: 8px 16px;
+  border: 1px solid rgba(251, 207, 232, 0.4);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #fbcfe8;
+  font-size: 14px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+/* Phones: stacked boxes, bottom one shifted right, bracket tube on the right */
+@media (max-width: 640px) {
+  .duoSection {
+    padding: 60px 0;
+  }
+
+  .duo {
+    --a-w: 56vw;
+    --a-h: calc(var(--a-w) * 16 / 9);
+    --b-w: 64vw;
+    --gap: 34px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--gap);
+    width: 100%;
+  }
+
+  .duoBox {
+    height: auto;
+  }
+
+  .duoBoxA {
+    width: var(--a-w);
+    margin-left: 6vw;
+  }
+
+  .duoBoxB {
+    width: var(--b-w);
+    margin-left: 14vw;
+  }
+
+  .duoLink {
+    display: none;
+  }
+
+  /* Bracket from 72% down box A's right side to 30% down box B's right side */
+  .duoBracket {
+    display: block;
+    position: absolute;
+    left: calc(6vw + var(--a-w));
+    width: 26vw;
+    top: calc(var(--a-h) * 0.72);
+    height: calc(var(--a-h) * 0.28 + var(--gap) + var(--b-w) * 0.3);
+    pointer-events: none;
+  }
+
+  .duoTube {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(251, 207, 232, 0.5);
+    border-style: solid;
+    border-width: 0;
+    box-shadow: 0 0 12px rgba(236, 72, 153, 0.18);
+  }
+
+  .duoTube.armTop {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 12px;
+    border-top-width: 1.5px;
+    border-bottom-width: 1.5px;
+    border-right-width: 1.5px;
+    border-top-right-radius: 10px;
+  }
+
+  .duoTube.armDown {
+    right: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 12px;
+    border-left-width: 1.5px;
+    border-right-width: 1.5px;
+  }
+
+  /* Box B's right edge sits 16vw past box A's, so this arm is shorter */
+  .duoTube.armBottom {
+    left: calc(14vw + var(--b-w) - 6vw - var(--a-w));
+    right: 0;
+    bottom: 0;
+    height: 12px;
+    border-top-width: 1.5px;
+    border-bottom-width: 1.5px;
+    border-right-width: 1.5px;
+    border-bottom-right-radius: 10px;
+  }
+
+  /* Soft glow pulse through the bracket on every switch */
+  .duoBracketGlow {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px;
+    box-shadow: 0 0 22px rgba(244, 114, 182, 0.65);
+    opacity: 0;
+    animation: bracketPulse 1.4s ease-in-out;
+  }
+
+  @keyframes bracketPulse {
+    0%, 100% { opacity: 0; }
+    40% { opacity: 1; }
+  }
+
+  .duoTextTitle {
+    font-size: 26px;
+  }
+
+  .duoTextLine {
+    font-size: 18px;
+  }
+
+  .duoText {
+    padding: 16px;
+  }
+}

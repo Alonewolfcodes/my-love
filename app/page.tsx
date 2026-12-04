@@ -4,6 +4,7 @@ import LoveLetter from "./components/LoveLetter";
 import ButterflyDelivery from "./components/ButterflyDelivery";
 import VisitCounter from "./components/VisitCounter";
 import { PoemSides } from "./components/PoemWhisper";
+import VideoDuo from "./components/VideoDuo";
 
 export default function Home() {
   return (
@@ -32,6 +33,8 @@ export default function Home() {
       <LoveLetter />
 
       <ButterflyDelivery />
+
+      <VideoDuo />
     </main>
   );
 }
